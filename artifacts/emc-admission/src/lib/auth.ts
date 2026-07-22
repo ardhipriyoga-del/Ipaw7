@@ -22,7 +22,7 @@ export const initDefaultSettingsAndAdmin = async () => {
       username: 'admin',
       namaLengkap: 'Administrator',
       role: 'superuser',
-      passwordHash: hashPassword('admin123'),
+      passwordHash: hashPassword('admin123@'),
       aktif: true,
       createdAt: Date.now(),
       updatedAt: Date.now()
