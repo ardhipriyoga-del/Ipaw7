@@ -31,7 +31,7 @@ export default function DownloadPage() {
         <p className="text-muted-foreground text-sm">
           Unduh file HTML mandiri yang dapat dijalankan secara penuh tanpa internet — mencakup semua fitur:
           Dashboard, Pasien Rawat Inap, Pending Operan, Riwayat Pasien, Kasir, Laporan, Master Tarif,
-          Cloud Backup (Google Drive), Log Aktivitas (Audit Trail), dan Sinkronisasi TrakCare.
+          Backup Cloud, Log Aktivitas (Audit Trail), dan Sinkronisasi TrakCare.
           Tersedia juga launcher khusus untuk mengaktifkan sinkronisasi TrakCare di versi offline.
         </p>
       </div>

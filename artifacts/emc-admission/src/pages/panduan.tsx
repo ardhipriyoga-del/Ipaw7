@@ -354,7 +354,7 @@ const MODULES: Module[] = [
         steps: [
           { text: 'Buka tab Backup & Restore.' },
           { text: 'Klik Export Database — file Excel (.xlsx) akan diunduh berisi seluruh data operasional.' },
-          { text: 'Simpan file backup di lokasi aman (drive eksternal, Google Drive, dll.).' },
+          { text: 'Simpan file backup di lokasi aman (drive eksternal, cloud storage, dll.).' },
         ],
         tips: [
           { kind: 'tip', text: 'Lakukan backup minimal seminggu sekali, atau sebelum melakukan import / restore data besar.' },

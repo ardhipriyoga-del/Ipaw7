@@ -37,12 +37,12 @@ export default function CloudBackupPage() {
   // ── Backup Cloud ─────────────────────────────────────────────────────────────
   const handleBackupCloud = async () => {
     setCloudBackingUp(true);
-    const toastId = toast.loading('Mengirim data ke Google Drive...');
+    const toastId = toast.loading('Mengirim data ke Cloud...');
     try {
       await backupCloud();
       setLastCloudBackup(Date.now());
       toast.dismiss(toastId);
-      toast.success('Backup Cloud berhasil! Data tersimpan di Google Drive.');
+      toast.success('Backup Cloud berhasil! Data tersimpan di Cloud.');
     } catch (e: any) {
       toast.dismiss(toastId);
       toast.error('Backup Cloud gagal: ' + e.message);
@@ -53,9 +53,9 @@ export default function CloudBackupPage() {
 
   // ── Restore Cloud ────────────────────────────────────────────────────────────
   const handleRestoreCloud = async () => {
-    if (!confirm('Peringatan: Restore Cloud akan menimpa SEMUA data lokal saat ini dengan data dari Google Drive. Lanjutkan?')) return;
+    if (!confirm('Peringatan: Restore Cloud akan menimpa SEMUA data lokal saat ini dengan data dari Cloud. Lanjutkan?')) return;
     setCloudRestoring(true);
-    const toastId = toast.loading('Mengambil data dari Google Drive...');
+    const toastId = toast.loading('Mengambil data dari Cloud...');
     try {
       await restoreCloud();
       toast.dismiss(toastId);
@@ -98,7 +98,7 @@ export default function CloudBackupPage() {
           <h1 className="text-3xl font-bold tracking-tight">Cloud Backup</h1>
         </div>
         <p className="text-muted-foreground text-sm">
-          Backup dan restore data ke Google Drive via Google Apps Script.
+          Backup dan restore data ke Cloud secara aman. Membutuhkan koneksi internet.
         </p>
       </div>
 
@@ -155,7 +155,7 @@ export default function CloudBackupPage() {
             <div className="mt-3 flex items-start gap-2 text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg px-3 py-2">
               <WifiOff className="w-4 h-4 shrink-0 mt-0.5" />
               <span>
-                Tidak ada koneksi internet atau Google Apps Script tidak dapat diakses.
+                Tidak ada koneksi internet atau layanan Cloud tidak dapat diakses.
                 Data tetap aman di IndexedDB lokal. Tombol Cloud dinonaktifkan sementara.
               </span>
             </div>
@@ -168,10 +168,10 @@ export default function CloudBackupPage() {
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
             <Cloud className="w-4 h-4 text-blue-600" />
-            Backup ke Google Drive
+            Backup Cloud
           </CardTitle>
           <CardDescription>
-            Kirim seluruh database ke Google Drive via Apps Script. Membutuhkan internet.
+            Kirim seluruh database ke Cloud. Membutuhkan internet.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -182,13 +182,13 @@ export default function CloudBackupPage() {
           >
             {cloudBackingUp
               ? <><Loader2 className="w-4 h-4 animate-spin" /> Mengirim ke Cloud...</>
-              : <><Cloud className="w-4 h-4" /> Backup ke Google Drive</>
+              : <><Cloud className="w-4 h-4" /> Backup Cloud</>
             }
           </Button>
           <p className="text-xs text-muted-foreground text-center mt-2">
             {cloudStatus === 'offline'
               ? 'Tidak tersedia saat offline'
-              : <>Data disimpan sebagai <code className="bg-muted px-1 rounded">database.json</code> di Google Drive.</>
+              : <>Data disimpan sebagai <code className="bg-muted px-1 rounded">database.json</code> di Cloud.</>
             }
           </p>
         </CardContent>
@@ -199,10 +199,10 @@ export default function CloudBackupPage() {
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2 text-destructive">
             <Cloud className="w-4 h-4" />
-            Restore dari Google Drive
+            Restore Cloud
           </CardTitle>
           <CardDescription>
-            Ambil data dari Google Drive lalu timpa database lokal.{' '}
+            Ambil data dari Cloud lalu timpa database lokal.{' '}
             <strong className="text-destructive">Hanya berjalan jika download berhasil.</strong>
           </CardDescription>
         </CardHeader>
@@ -215,7 +215,7 @@ export default function CloudBackupPage() {
           >
             {cloudRestoring
               ? <><Loader2 className="w-4 h-4 animate-spin" /> Mengambil dari Cloud...</>
-              : <><Upload className="w-4 h-4" /> Restore dari Google Drive</>
+              : <><Upload className="w-4 h-4" /> Restore Cloud</>
             }
           </Button>
           <p className="text-xs text-muted-foreground text-center mt-2">
@@ -234,7 +234,7 @@ export default function CloudBackupPage() {
             <RefreshCw className="w-4 h-4" /> Backup Otomatis Cloud
           </CardTitle>
           <CardDescription>
-            Jalankan backup ke Google Drive secara otomatis setiap kali ada perubahan data penting
+            Jalankan backup ke Cloud secara otomatis setiap kali ada perubahan data penting
             (pasien, operan, billing, master tarif, pengaturan).
           </CardDescription>
         </CardHeader>
