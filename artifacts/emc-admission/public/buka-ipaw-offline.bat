@@ -132,9 +132,7 @@ start "" "%CHROME%" ^
 
 --allow-running-insecure-content ^
 
---disable-features=BlockInsecurePrivateNetworkRequests ^
-
---disable-features=OutOfBlinkCors ^
+--disable-features=BlockInsecurePrivateNetworkRequests,OutOfBlinkCors ^
 
 --disable-extensions ^
 

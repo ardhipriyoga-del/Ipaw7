@@ -43,6 +43,56 @@ export async function getEndpoints() {
   };
 }
 
+// ── Direct fetch helper (offline mode only) ───────────────────────────────────
+
+/**
+ * Fetch URL directly dari browser dengan timeout manual (pakai AbortController,
+ * lebih kompatibel dari AbortSignal.timeout yang butuh Chrome 103+).
+ * Mengirim cookies (credentials: include) agar sesi TrakCare ikut.
+ * Throws error dengan pesan yang jelas jika CORS masih aktif atau koneksi gagal.
+ */
+async function fetchDirectWithTimeout(url: string, timeoutMs = 20_000): Promise<string> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const res = await fetch(url, {
+      signal: controller.signal,
+      credentials: 'include',   // kirim cookies sesi TrakCare
+      cache: 'no-store',        // selalu ambil data terbaru
+      mode: 'cors',             // eksplisit — CORS harus di-bypass via bat launcher
+    });
+    clearTimeout(timer);
+
+    if (!res.ok) {
+      throw new Error(`Server TrakCare merespons HTTP ${res.status}. Periksa URL endpoint di Pengaturan.`);
+    }
+    return await res.text();
+  } catch (err: any) {
+    clearTimeout(timer);
+
+    if (err.name === 'AbortError') {
+      throw new Error('Timeout: TrakCare tidak merespons dalam 20 detik. Periksa koneksi jaringan RS.');
+    }
+
+    // Error CORS / blocked — terjadi jika file dibuka langsung tanpa launcher .bat
+    if (
+      err.message?.toLowerCase().includes('failed to fetch') ||
+      err.message?.toLowerCase().includes('networkerror') ||
+      err.message?.toLowerCase().includes('cors') ||
+      err.message?.toLowerCase().includes('load failed')
+    ) {
+      throw new Error(
+        'Tidak dapat terhubung ke TrakCare. ' +
+        'Pastikan membuka aplikasi menggunakan file buka-ipaw-offline.bat (bukan langsung klik ipaw.html), ' +
+        'dan perangkat terhubung ke jaringan RS.'
+      );
+    }
+
+    throw err;
+  }
+}
+
 // ── Inpatient fetcher ─────────────────────────────────────────────────────────
 
 /**
@@ -54,9 +104,8 @@ export async function getEndpoints() {
  */
 export async function fetchFromInpatientUrl(url: string): Promise<RawInpatientPatient[]> {
   if (isOfflineMode()) {
-    const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
-    if (!res.ok) throw new Error(`TrakCare responded with HTTP ${res.status}`);
-    return parseInpatientHTML(await res.text());
+    const html = await fetchDirectWithTimeout(url);
+    return parseInpatientHTML(html);
   }
 
   // Online: backend proxy
@@ -79,9 +128,8 @@ export async function fetchFromInpatientUrl(url: string): Promise<RawInpatientPa
  */
 export async function fetchIGDData(url: string): Promise<RawIGDPatient[]> {
   if (isOfflineMode()) {
-    const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
-    if (!res.ok) throw new Error(`IGD responded with HTTP ${res.status}`);
-    return parseIGDHTML(await res.text());
+    const html = await fetchDirectWithTimeout(url);
+    return parseIGDHTML(html);
   }
 
   // Online: backend proxy
