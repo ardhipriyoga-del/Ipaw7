@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>IPAW — IP Admission Workspace</title>
+    <!--
+      File ini adalah versi OFFLINE mandiri dari IP Admission Workspace.
+      Semua JavaScript, CSS, dan aset di-inline sehingga berfungsi penuh
+      tanpa koneksi internet (kecuali fitur Sinkronisasi TrakCare & Cloud
+      yang membutuhkan akses ke server tujuan).
+
+      Data pasien tersimpan di IndexedDB browser komputer ini.
+      Gunakan fitur Backup & Restore di menu Pengaturan untuk memindahkan
+      data antar komputer.
+    -->
+    <!-- Font Inter dari Google Fonts TIDAK dimuat agar file berfungsi offline.
+         Browser akan menggunakan Inter jika sudah terinstal di sistem,
+         atau fallback ke system-ui / Segoe UI. -->
+    <style>
+      :root {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+          'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
