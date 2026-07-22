@@ -403,7 +403,7 @@ const MODULES: Module[] = [
       {
         title: 'Menjalankan Aplikasi Offline',
         steps: [
-          { text: 'Unduh file emc-admission-app.html dari menu Pengaturan → Download Aplikasi (Superuser).' },
+          { text: 'Unduh file ipaw.html dari menu Pengaturan → Download Aplikasi (Superuser).' },
           { text: 'Simpan file di folder yang mudah diakses, misalnya D:\\IPAW\\.' },
           { text: 'Untuk penggunaan biasa: klik dua kali file HTML → akan terbuka di Chrome.' },
           { text: 'Untuk sinkronisasi TrakCare: klik dua kali file buka-ipaw-offline.bat (Windows only).' },

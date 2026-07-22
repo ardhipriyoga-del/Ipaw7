@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge';
 
 export default function DownloadPage() {
 
-  const htmlFileUrl = `${import.meta.env.BASE_URL}emc-admission-app.html`;
+  const htmlFileUrl = `${import.meta.env.BASE_URL}ipaw.html`;
   const htmlDownloadName = 'ipaw.html';
   const batFileUrl  = `${import.meta.env.BASE_URL}buka-ipaw-offline.bat`;
 
@@ -45,7 +45,7 @@ export default function DownloadPage() {
             <div className="flex-1 space-y-1">
               <div className="flex items-center gap-2">
                 <HardDrive className="w-5 h-5 text-primary" />
-                <span className="font-semibold text-base">emc-admission-app.html</span>
+                <span className="font-semibold text-base">ipaw.html</span>
                 <Badge variant="outline" className="text-xs">Wajib</Badge>
               </div>
               <p className="text-sm text-muted-foreground">

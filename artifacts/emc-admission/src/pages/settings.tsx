@@ -1189,7 +1189,7 @@ export default function SettingsPage() {
       )}
 
       {activeTab === 'download' && user?.role === 'superuser' && (() => {
-        const htmlFileUrl = `${import.meta.env.BASE_URL}emc-admission-app.html`;
+        const htmlFileUrl = `${import.meta.env.BASE_URL}ipaw.html`;
         const batFileUrl  = `${import.meta.env.BASE_URL}buka-ipaw-offline.bat`;
         const steps = [
           'Download kedua file di bawah (HTML + BAT) ke folder yang sama, misalnya D:\\IPAW\\.',
@@ -1215,13 +1215,13 @@ export default function SettingsPage() {
                   <div className="flex-1 space-y-1">
                     <div className="flex items-center gap-2">
                       <HardDrive className="w-5 h-5 text-primary" />
-                      <span className="font-semibold text-base">emc-admission-app.html</span>
+                      <span className="font-semibold text-base">ipaw.html</span>
                       <Badge variant="outline" className="text-xs">Wajib</Badge>
                     </div>
                     <p className="text-sm text-muted-foreground">Aplikasi lengkap · Semua fitur · Berjalan 100% offline</p>
                     <p className="text-xs text-muted-foreground">Ukuran: ± 2 MB</p>
                   </div>
-                  <a href={htmlFileUrl} download="emc-admission-app.html">
+                  <a href={htmlFileUrl} download="ipaw.html">
                     <Button size="lg" className="gap-2 w-full sm:w-auto">
                       <Download className="w-5 h-5" /> Download HTML
                     </Button>
